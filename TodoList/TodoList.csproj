@@ -55,7 +55,12 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="Contracts\TasksContract.cs" />
+    <Compile Include="Presenters\TasksPresenter.cs" />
     <Compile Include="RelayCommand.cs" />
+    <Compile Include="Repositpry\Entities\TaskModel.cs" />
+    <Compile Include="Repositpry\ITasksRepository.cs" />
+    <Compile Include="Repositpry\TasksRepository\TasksRepository.cs" />
     <Compile Include="Task.cs" />
     <Compile Include="TaskViewModel.cs" />
     <Page Include="MainWindow.xaml">
@@ -97,5 +102,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

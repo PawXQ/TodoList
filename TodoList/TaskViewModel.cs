@@ -27,25 +27,41 @@ namespace TodoList
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
-        public ObservableCollection<Task> Tasks { get; set; } = new ObservableCollection<Task>();
 
-        public void CreateTask()
-        {
-            Task task = new Task(this.ToDoText, RemoveTask);
-            this.Tasks.Add(task);
-        }
-
-        public void RemoveTask(Task task)
-        {
-            this.Tasks.Remove(task);
-        }
-
-        public ICommand CreateTaskCommand { get; set; }
-
+        //public ObservableCollection<Task> Tasks { get; set; } = new ObservableCollection<Task>();
+        private readonly ObservableCollection<Task> _tasks = new ObservableCollection<Task>();
+        public ReadOnlyObservableCollection<Task> Tasks { get; }
         public TaskViewModel()
         {
-            CreateTaskCommand = new RelayCommand(CreateTask, () => true);
+            Tasks = new ReadOnlyObservableCollection<Task>(_tasks);
         }
+
+        public void refreshTasks(List<Task> tasks)
+        {
+            this._tasks.Clear();
+            tasks.ForEach(x => _tasks.Add(x));
+
+            //this.Tasks.Clear();
+            //tasks.ForEach(x => Tasks.Add(x));
+        }
+
+        //public void CreateTask()
+        //{
+        //    Task task = new Task(this.ToDoText, RemoveTask);
+        //    this.Tasks.Add(task);
+        //}
+
+        //public void RemoveTask(Task task)
+        //{
+        //    this.Tasks.Remove(task);
+        //}
+
+        //public ICommand CreateTaskCommand { get; set; }
+
+        //public TaskViewModel()
+        //{
+        //    CreateTaskCommand = new RelayCommand(CreateTask, () => true);
+        //}
 
     }
 }

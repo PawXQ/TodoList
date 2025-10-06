@@ -396,7 +396,7 @@
                     <Button Command="{Binding CreateTaskCommand}" 
                             CommandParameter="{Binding}"
                             Style="{StaticResource NeonButton}"
-                            Content="創建"/>
+                            Content="創建" Click="CreateTaskButton_Click"/>
                 </StackPanel>
             </Border>
 
@@ -473,9 +473,10 @@
                                             Visibility="{Binding Visibled}" 
                                             IsEnabled="{Binding DiabledButton}" 
                                             Command="{Binding Remove}"
+                                            Tag="{Binding Content}"
                                             Style="{StaticResource DeleteButton}"
                                             Content="删除"
-                                            VerticalAlignment="Center"/>
+                                            VerticalAlignment="Center" Click="DeteTaskButton_Click"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>
